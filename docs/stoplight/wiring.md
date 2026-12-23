@@ -94,21 +94,21 @@ On a breadboard:
 
 ### Option 2: perfboard (first final build)
 
-![Suggested perfboard layouts, to scale: a button carrier with three switches, an LED below each, their 330 ohm resistors, the ring's header and resistors and a 9-pin plug, and a small sense board with the divider resistors, the motor driver and the display power switch](images/remote-boards.svg)
+![Suggested perfboard layouts, to scale: a button carrier with three switches, an LED below each, their 330 ohm resistors, the ring's header and resistors and a 9-pin plug, and a sense board soldered onto the display's pins with the divider resistors, the motor driver and the display's power switch](images/remote-boards.svg)
 
-Two small boards and a plug for each part in the front shell, so the shells can be opened without cutting a wire:
+Two small boards, and a plug for each part in the front shell, so the shells can be opened without cutting a wire:
 
 - **Button carrier** (front of the handle, 30 × 70 mm, a whole 3 × 7 cm board): the three switches 19 mm apart, matching the cap holes, with their legs pointing left and right. Each LED sits 5 mm below its switch, with its 330 Ω resistor beside the switch. The touch ring's tail plugs into a 3-pin right-angle header at the top, and the ring's three resistors sit beside it, so all the ring's wiring is on this board. A black printed baffle around each switch and LED keeps the light in its own cap; the resistors lie flat in the 5 mm strips beside it.
-- **Sense board** (back half, above the ESP32 Lite, 20 × 35 mm): both 100k/100k dividers, the motor driver, and the IRF3708 laid flat. These stay here because what they serve is in the head: the battery's socket, the USB line, the motor and the display. The IRF3708 wouldn't fit on the button carrier anyway. Short wires go from here to the ESP32 Lite's pads; solder those directly, without headers, to save height.
+- **Sense board** (32 × 35 mm, from a 3 × 7 cm board, soldered onto the display's pins): the display module's 7-pin male header has pins 8.5 mm long on its back. The sense board slides onto them and rests on the header's plastic; leave the pins full length. Flat parts face the display: both 100k/100k dividers, the motor's 1k, the diode, and the display switch's 100 Ω and 10k (2.5 mm tall at most). The IRF3708 laid flat and the 2N2222 face back (8 mm at most). The ESP32 Lite lies on the remote's back plate, parts facing this board about 10 mm away, right of centre, its USB-C plug beside the trigger. Short wires go from here to the ESP32 Lite's pads; solder those directly, without headers, to save height.
 
 | Plug | Pins |
 |---|---|
 | Button carrier, JST-PH 9-pin | 1 3.3 V · 2 GND · 3 red button (32) · 4 yellow button (33) · 5 green button (25) · 6 red LED (13) · 7 yellow LED (14) · 8 green LED (15) · 9 ring wiper (34) |
-| Display, 7-pin female header on the module | VCC 3.3 V · GND (to the IRF3708) · SCL 18 · SDA 23 · RES 4 · DC 16 · CS 5 |
+| Display, its 7-pin male header soldered into the sense board (no plug) | VCC 3.3 V · GND (to the IRF3708) · SCL 18 · SDA 23 · RES 4 · DC 16 · CS 5 |
 | Touch ring, its own tail connector, into the button carrier's 3-pin header | End A (1k to 3.3 V) · wiper (100k to GND, and on to 34 through the 9-pin plug) · end B (1k to GND) |
 | Trigger, JST-PH 2-pin | 3.3 V · GPIO26 |
 | Motor, JST-PH 2-pin | 3.3 V · 2N2222 collector |
-| Battery | The board's own PH 2.0 socket. A tap wire from the socket's + pin goes to the battery divider |
+| Battery, JST-PH 2-pin | Desolder the ESP32 Lite's JST socket: it would end against the trigger's well. Solder a JST-PH extension's socket end to its + and G pads instead (about 40 mm of wire, red to +); the battery plugs into it beside the trigger. A tap wire from the + pad goes to the battery divider |
 | USB sense | A tap wire from the USB 5 V line (find it with a multimeter: 5 V with USB in, 0 V without) to the USB divider |
 
 **Build and test in this order**, flashing over USB and checking each part before adding the next:
@@ -119,7 +119,7 @@ Two small boards and a plug for each part in the front shell, so the shells can 
 4. Button carrier: presses show in the log as `Request: ...`, and the LEDs glow.
 5. Ring: calibrate `start_mv` and `end_mv` as in the remote's readme.
 6. Motor: a tick on each press.
-7. Battery last, after checking its polarity against the + on the board's socket.
+7. Battery last, after checking its polarity against the + pad on the board.
 
 ### Option 3: custom PCB (second remote)
 
@@ -138,7 +138,7 @@ Its wiring and pixel layout are in its readme.
 | Where | Wire | Joins |
 |---|---|---|
 | Remote signals | 28 AWG silicone, as short as possible | Soldered, with heat shrink on every joint and a dab of hot glue where wires leave a board |
-| Remote display | 28 AWG, under 10 cm, a ground wire next to the clock wire | Female header on the module. If the screen shows speckles, change `40.MHz()` to `20.MHz()` in the remote's `main.rs` |
+| Remote display | 28 AWG, under 10 cm, a ground wire next to the clock wire | Soldered: the display's pins into the sense board, the sense board to the ESP32 Lite. If the screen shows speckles, change `40.MHz()` to `20.MHz()` in the remote's `main.rs` |
 | Remote parts that come apart | 28 AWG | JST-PH plugs, crimped with an IWISS SN-28B (about $20–30) or bought pre-crimped |
 | Controller low voltage | 22 AWG solid on the board, 24–28 AWG to the buttons | Screw terminals |
 | Controller mains | 18 AWG rated 300 V or more | WAGO 221 lever connectors, inline fuse holder, ring terminal on the ground |
