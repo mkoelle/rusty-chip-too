@@ -94,18 +94,18 @@ On a breadboard:
 
 ### Option 2: perfboard (first final build)
 
-![Suggested perfboard layouts: a button carrier with three switches, their LEDs and 330 ohm resistors and an 8-pin plug, and a small sense board with the ring and divider resistors, the motor driver and the display power switch](images/remote-boards.svg)
+![Suggested perfboard layouts, to scale: a button carrier with three switches, an LED below each, their 330 ohm resistors, the ring's header and resistors and a 9-pin plug, and a small sense board with the divider resistors, the motor driver and the display power switch](images/remote-boards.svg)
 
 Two small boards and a plug for each part in the front shell, so the shells can be opened without cutting a wire:
 
-- **Button carrier** (front of the handle, about 30 × 64 mm): the three switches 19 mm apart, matching the cap holes, each with its LED right beside it and a 330 Ω resistor. A black printed baffle around each switch and LED keeps the light in its own cap.
-- **Sense board** (back half, above the ESP32 Lite, about 25 × 35 mm): the ring's three resistors, both 100k/100k dividers, the motor driver, and the IRF3708 laid flat. Short wires go from here to the ESP32 Lite's pads; solder those directly, without headers, to save height.
+- **Button carrier** (front of the handle, 30 × 70 mm, a whole 3 × 7 cm board): the three switches 19 mm apart, matching the cap holes, with their legs pointing left and right. Each LED sits 5 mm below its switch, with its 330 Ω resistor beside the switch. The touch ring's tail plugs into a 3-pin right-angle header at the top, and the ring's three resistors sit beside it, so all the ring's wiring is on this board. A black printed baffle around each switch and LED keeps the light in its own cap; the resistors lie flat in the 5 mm strips beside it.
+- **Sense board** (back half, above the ESP32 Lite, 20 × 35 mm): both 100k/100k dividers, the motor driver, and the IRF3708 laid flat. These stay here because what they serve is in the head: the battery's socket, the USB line, the motor and the display. The IRF3708 wouldn't fit on the button carrier anyway. Short wires go from here to the ESP32 Lite's pads; solder those directly, without headers, to save height.
 
 | Plug | Pins |
 |---|---|
-| Button carrier, JST-PH 8-pin | 1 3.3 V · 2 GND · 3 red button (32) · 4 yellow button (33) · 5 green button (25) · 6 red LED (13) · 7 yellow LED (14) · 8 green LED (15) |
+| Button carrier, JST-PH 9-pin | 1 3.3 V · 2 GND · 3 red button (32) · 4 yellow button (33) · 5 green button (25) · 6 red LED (13) · 7 yellow LED (14) · 8 green LED (15) · 9 ring wiper (34) |
 | Display, 7-pin female header on the module | VCC 3.3 V · GND (to the IRF3708) · SCL 18 · SDA 23 · RES 4 · DC 16 · CS 5 |
-| Touch ring, its own tail connector | End A (1k to 3.3 V) · wiper (34, 100k to GND) · end B (1k to GND) |
+| Touch ring, its own tail connector, into the button carrier's 3-pin header | End A (1k to 3.3 V) · wiper (100k to GND, and on to 34 through the 9-pin plug) · end B (1k to GND) |
 | Trigger, JST-PH 2-pin | 3.3 V · GPIO26 |
 | Motor, JST-PH 2-pin | 3.3 V · 2N2222 collector |
 | Battery | The board's own PH 2.0 socket. A tap wire from the socket's + pin goes to the battery divider |
